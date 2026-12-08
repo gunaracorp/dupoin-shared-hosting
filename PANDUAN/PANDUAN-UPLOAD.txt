@@ -1,0 +1,130 @@
+================================================================
+ PANDUAN UPLOAD & AKTIVASI SEO — dupoin.web.id
+ Paket: dupoin-web-id-siap-upload.zip
+================================================================
+
+ISI PAKET
+----------------------------------------------------------------
+UPLOAD-KE-ROOT-HOSTING/   <-- SELURUH isi folder ini yang
+                              diupload ke root domain.
+  index.html              Halaman utama (SEO + animasi + schema)
+  404.html                Halaman error kustom (noindex, tema sama)
+  robots.txt              Membuka akses Google + 21 bot AI
+                          (GPTBot, ClaudeBot, PerplexityBot, dll.)
+  sitemap.xml             Peta situs untuk Google/Bing
+  llms.txt                Ringkasan bisnis siap-kutip untuk AI
+  security.txt            Standar keamanan RFC 9116
+  manifest.webmanifest    Info PWA (nama, ikon, warna)
+  og-image.jpg            Thumbnail share WA/IG/X (1200x630)
+  favicon.ico             Favicon klasik (auto diminta browser)
+  favicon-32.png          Favicon modern
+  favicon-192.png         Ikon Android/PWA
+  favicon-512.png         Ikon splash PWA
+  apple-touch-icon.png    Ikon iPhone/iPad (180x180)
+  5bd93549a341268e5983298cd922dd98.txt
+                          Kunci IndexNow (wajib di root agar
+                          submit instan ke Bing diterima)
+  .htaccess               Konfigurasi Apache: HTTPS, redirect
+                          www, kompresi, cache, keamanan
+  .well-known/security.txt
+                          (salinan security.txt di lokasi standar)
+
+PANDUAN/                  Folder ini TIDAK PERLU diupload —
+                          hanya panduan baca.
+
+CARA UPLOAD
+----------------------------------------------------------------
+A. cPanel (paling umum di Indonesia)
+   1. Login cPanel -> File Manager -> masuk ke folder
+      "public_html" (root domain dupoin.web.id).
+   2. Upload ZIP ini, klik kanan -> Extract.
+   3. Pindahkan ISI folder "UPLOAD-KE-ROOT-HOSTING" ke
+      public_html (file langsung di public_html, bukan di
+      dalam subfolder).
+   4. Hapus folder kosong & ZIP dari server.
+   5. Untuk melihat/mengedit .htaccess di File Manager:
+      Settings -> centang "Show Hidden Files (dotfiles)".
+
+B. FTP (FileZilla)
+   1. Ekstrak ZIP di komputer.
+   2. Masuk folder UPLOAD-KE-ROOT-HOSTING.
+   3. Aktifkan "Server -> Force showing hidden files" agar
+      .htaccess ikut terupload.
+   4. Drag semua file ke remote public_html/www.
+
+C. Netlify / Vercel (jika memakai)
+   1. Drag & drop folder UPLOAD-KE-ROOT-HOSTING ke deploy.
+   2. .htaccess diabaikan; atur redirect di dashboard:
+      - Netlify: _redirects (https + www->non-www, 301)
+      - Vercel: vercel.json redirects
+
+SETELAH UPLOAD — WAJIB DILAKUKAN (URUT!)
+----------------------------------------------------------------
+1. TES DASAR
+   - Buka https://dupoin.web.id/ -> halaman tampil, gembok
+     SSL aktif.
+   - Buka https://www.dupoin.web.id/ -> harus otomatis pindah
+     ke versi tanpa www (karena .htaccess).
+   - Buka URL acak (contoh /halaman-tidak-ada) -> muncul
+     halaman 404 kustom.
+
+2. GOOGLE SEARCH CONSOLE (pengendali indeks Google)
+   - Daftar: https://search.google.com/search-console
+   - Property: Domain -> masukkan dupoin.web.id
+   - Verifikasi via DNS TXT (rekomendasi) atau upload file
+     HTML verifikasi ke root.
+   - Jika pakai meta: isi kode ke baris komentar di index.html:
+     <!-- <meta name="google-site-verification" content="KODE"> -->
+     (hapus tanda komentar <!-- dan -->).
+   - Submit: Sitemaps -> ketik sitemap.xml -> Submit.
+   - URL Inspection -> masukkan https://dupoin.web.id/ ->
+     REQUEST INDEXING (percepat indeks dari minggu ke hari).
+
+3. BING WEBMASTER TOOLS (sangat penting: jawaban ChatGPT &
+   Copilot banyak berbasis indeks Bing)
+   - Daftar: https://www.bing.com/webmasters
+   - Pilih "Import from Google Search Console" (praktis).
+   - Submit sitemap.xml.
+
+4. INDEXNOW (notifikasi instan ke Bing/Seznam/Yandex)
+   Setelah file kunci 5bd93549a341268e5983298cd922dd98.txt
+   sudah online di root, jalankan dari terminal mana pun:
+
+   curl "https://api.indexnow.org/indexnow?url=https%3A%2F%2Fdupoin.web.id%2F&key=5bd93549a341268e5983298cd922dd98"
+
+   Respons {} atau 200/202 = sukses terkirim.
+
+5. VALIDASI
+   - Rich result: https://search.google.com/test/rich-results
+     (masukkan URL -> FAQPage harus terdeteksi)
+   - Schema lengkap: https://validator.schema.org
+   - Kecepatan: https://pagespeed.web.dev
+   - Preview share WhatsApp: pastikan muncul kartu judul +
+     gambar og-image.jpg (jika belum, hapus cache di
+     developers.facebook.com/tools/debug untuk FB/IG).
+
+6. RENCANA PERTUMBUHAN (dilakukan berkala)
+   - Minta situs resmi www.dupoin.co.id memasang backlink ke
+     dupoin.web.id (satu backlink resmi = kepercayaan naik
+     drastis). Link balik boleh juga.
+   - Share link landing di media sosial & grup WhatsApp;
+     setiap kali promosi besar, ulangi IndexNow (langkah 4).
+   - Update lastmod di sitemap.xml setiap halaman berubah
+     besar, lalu submit ulang di GSC.
+   - Jika nanti ada halaman tambahan (artikel edukasi,
+     testimonial), tambahkan ke sitemap.xml — konten baru
+     yang konsisten adalah bakus peringkat & kutipan AI.
+
+CATATAN TEKNIS
+----------------------------------------------------------------
+- .htaccess hanya aktif di Apache/LiteSpeed (cPanel umumnya
+  LiteSpeed — aktif). Di Nginx: file diabaikan, buat redirect
+  manual di panel.
+- security.txt berisi kontak WhatsApp; bila nanti perusahaan
+  punya email keamanan resmi, ganti baris Contact.
+- Jangan hapus file kunci IndexNow di root — submit berikutnya
+  memakai kunci yang sama.
+- Semua file gambar/ikon di root TIDAK di-hard-link dari
+  index.html (halaman self-contained) kecuali og-image dan
+  favicon PNG — jadi aman diubah tanpa menyentuh halaman.
+================================================================
